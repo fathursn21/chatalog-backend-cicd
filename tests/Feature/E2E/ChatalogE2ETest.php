@@ -38,6 +38,10 @@ class ChatalogE2ETest extends TestCase
 
         $token = $loginResponse->json('token');
 
+        // Reset session guard agar request berikutnya murni memakai Bearer token Sanctum
+        auth()->guard('web')->logout();
+        app('auth')->forgetGuards();
+
         // 3. Admin melihat profilnya
         $this->withToken($token)
             ->getJson('/api/admin/user')
